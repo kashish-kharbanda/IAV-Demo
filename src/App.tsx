@@ -129,40 +129,67 @@ function App() {
   }
 
   return (
-    <div style={{ maxWidth: 1000, margin: '0 auto', padding: 24, fontFamily: 'Inter, system-ui, -apple-system, sans-serif' }}>
-      <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>Agentic Compliance PoC (v1) — IAV-Demo</h1>
-      <p style={{ color: '#475569', marginBottom: 16 }}>
-        Goal: Automate Concept Phase and System-Level traceability per ISO 26262 (HARA → SGs → FSRs) and flag compliance gaps.
-      </p>
+    <div>
+      <div className="nav">
+        <div className="nav-inner shell">
+          <div className="brand">IAV Demo Portal <span className="badge">Agentic Compliance PoC</span></div>
+          <div style={{ fontSize: 12, color: 'var(--muted)' }}>ISO 26262 Concept → System Traceability</div>
+        </div>
+      </div>
 
-      <section style={{ marginBottom: 24 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>1) Input</h2>
-        <label style={{ display: 'block', fontSize: 12, color: '#334155', marginBottom: 6 }}>Item Definition</label>
-        <textarea value={itemDefinition} onChange={e => setItemDefinition(e.target.value)} rows={3} style={{ width: '100%', padding: 12, border: '1px solid #CBD5E1', borderRadius: 8 }}/>
-        <label style={{ display: 'block', fontSize: 12, color: '#334155', margin: '12px 0 6px' }}>Functional Safety Requirements (FSRs)</label>
-        <textarea value={fsrInput} onChange={e => setFsrInput(e.target.value)} rows={8} style={{ width: '100%', padding: 12, border: '1px solid #CBD5E1', borderRadius: 8 }}/>
-      </section>
+      <div className="shell" style={{ marginTop: 16 }}>
+        <div className="grid" style={{ gridTemplateColumns: '1.2fr 1fr' }}>
+          <div className="panel">
+            <h3>Input: Item Definition</h3>
+            <label className="label">System Description</label>
+            <textarea value={itemDefinition} onChange={e => setItemDefinition(e.target.value)} rows={5} />
 
-      <section style={{ marginBottom: 24 }}>
-        <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 8 }}>2) Generated</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12 }}>
-          <div style={{ border: '1px solid #E2E8F0', borderRadius: 12, padding: 16 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>HARA Report</h3>
-            <pre style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{haraDoc}</pre>
-            <button onClick={() => download('HARA_Report', haraDoc)} style={{ marginTop: 8 }}>Download</button>
+            <h3 style={{ marginTop: 16 }}>Input: Functional Safety Requirements (FSRs)</h3>
+            <label className="label">One per line</label>
+            <textarea value={fsrInput} onChange={e => setFsrInput(e.target.value)} rows={12} />
           </div>
-          <div style={{ border: '1px solid #E2E8F0', borderRadius: 12, padding: 16 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>FSR List with Traceability</h3>
-            <pre style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{traceDoc}</pre>
-            <button onClick={() => download('FSR_Traceability', traceDoc)} style={{ marginTop: 8 }}>Download</button>
-          </div>
-          <div style={{ border: '1px solid #E2E8F0', borderRadius: 12, padding: 16 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>Audit Readiness Report</h3>
-            <pre style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{auditDoc}</pre>
-            <button onClick={() => download('Audit_Readiness_Report', auditDoc)} style={{ marginTop: 8 }}>Download</button>
+
+          <div className="panel">
+            <h3>Quick View</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div className="panel" style={{ padding: 12 }}>
+                <div className="label">Hazards</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{hara.length}</div>
+              </div>
+              <div className="panel" style={{ padding: 12 }}>
+                <div className="label">Safety Goals</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{safetyGoals.length}</div>
+              </div>
+              <div className="panel" style={{ padding: 12 }}>
+                <div className="label">FSRs</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{fsrs.length}</div>
+              </div>
+              <div className="panel" style={{ padding: 12 }}>
+                <div className="label">Untraced FSRs</div>
+                <div style={{ fontSize: 20, fontWeight: 700 }}>{audit.untracedFsrs.length}</div>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+
+        <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', marginTop: 16 }}>
+          <div className="panel">
+            <h3>HARA Report</h3>
+            <pre>{haraDoc}</pre>
+            <button onClick={() => download('HARA_Report', haraDoc)} style={{ marginTop: 8 }}>Download</button>
+          </div>
+          <div className="panel">
+            <h3>Audit Readiness Report</h3>
+            <pre>{auditDoc}</pre>
+            <button onClick={() => download('Audit_Readiness_Report', auditDoc)} style={{ marginTop: 8 }}>Download</button>
+          </div>
+          <div className="panel">
+            <h3>FSR List with Traceability</h3>
+            <pre>{traceDoc}</pre>
+            <button onClick={() => download('FSR_Traceability', traceDoc)} style={{ marginTop: 8 }}>Download</button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
