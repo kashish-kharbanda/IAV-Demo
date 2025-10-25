@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
-import { StoreProvider, useStore } from './store'
+import { StoreProvider } from './store'
 import './App.css'
 
 type Hazard = {

@@ -26,7 +26,7 @@ export function deriveAsil(h: Hazard): Hazard['asil'] {
   return table[key] || 'C'
 }
 
-export function computeHara(itemDefinition: string): Hazard[] {
+export function computeHara(_itemDefinition: string): Hazard[] {
   const base: Omit<Hazard, 'asil'>[] = [
     { id: 'HZ-01', title: 'Unintended Lane Change', severity: 'S3', exposure: 'E4', controllability: 'C3' },
     { id: 'HZ-02', title: 'Loss of Speed Control', severity: 'S3', exposure: 'E3', controllability: 'C3' },
@@ -36,7 +36,7 @@ export function computeHara(itemDefinition: string): Hazard[] {
   return base.map(h => ({ ...h, asil: deriveAsil(h as Hazard) }))
 }
 
-export function deriveSafetyGoals(hara: Hazard[]): SafetyGoal[] {
+export function deriveSafetyGoals(_hara: Hazard[]): SafetyGoal[] {
   return [
     { id: 'SG-01', text: 'Prevent unintended lane change leading to collision.', asil: 'D' },
     { id: 'SG-02', text: 'Prevent loss of speed control leading to unsafe acceleration or deceleration.', asil: 'C' },
