@@ -129,67 +129,53 @@ function App() {
   }
 
   return (
-    <div>
-      <div className="nav">
-        <div className="nav-inner shell">
-          <div className="brand">IAV Demo Portal <span className="badge">Agentic Compliance PoC</span></div>
-          <div style={{ fontSize: 12, color: 'var(--muted)' }}>ISO 26262 Concept → System Traceability</div>
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <header className="sticky top-0 z-50 backdrop-blur border-b border-slate-800 bg-slate-900/70">
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="text-lg font-bold">IAV Demo Portal <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-cyan-400 text-slate-900">Agentic Compliance PoC</span></div>
+          <div className="text-xs text-slate-400">ISO 26262 Concept → System Traceability</div>
         </div>
-      </div>
+      </header>
 
-      <div className="shell" style={{ marginTop: 16 }}>
-        <div className="grid" style={{ gridTemplateColumns: '1.2fr 1fr' }}>
-          <div className="panel">
-            <h3>Input: Item Definition</h3>
-            <label className="label">System Description</label>
-            <textarea value={itemDefinition} onChange={e => setItemDefinition(e.target.value)} rows={5} />
+      <main className="max-w-6xl mx-auto px-6 py-6 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <section className="lg:col-span-2 bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+            <h3 className="text-sm font-semibold mb-3">Input</h3>
+            <label className="block text-xs text-slate-400 mb-1">Item Definition</label>
+            <textarea className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 mb-4" rows={4} value={itemDefinition} onChange={e => setItemDefinition(e.target.value)} />
+            <label className="block text-xs text-slate-400 mb-1">Functional Safety Requirements (FSRs)</label>
+            <textarea className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3" rows={10} value={fsrInput} onChange={e => setFsrInput(e.target.value)} />
+          </section>
 
-            <h3 style={{ marginTop: 16 }}>Input: Functional Safety Requirements (FSRs)</h3>
-            <label className="label">One per line</label>
-            <textarea value={fsrInput} onChange={e => setFsrInput(e.target.value)} rows={12} />
-          </div>
-
-          <div className="panel">
-            <h3>Quick View</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-              <div className="panel" style={{ padding: 12 }}>
-                <div className="label">Hazards</div>
-                <div style={{ fontSize: 20, fontWeight: 700 }}>{hara.length}</div>
-              </div>
-              <div className="panel" style={{ padding: 12 }}>
-                <div className="label">Safety Goals</div>
-                <div style={{ fontSize: 20, fontWeight: 700 }}>{safetyGoals.length}</div>
-              </div>
-              <div className="panel" style={{ padding: 12 }}>
-                <div className="label">FSRs</div>
-                <div style={{ fontSize: 20, fontWeight: 700 }}>{fsrs.length}</div>
-              </div>
-              <div className="panel" style={{ padding: 12 }}>
-                <div className="label">Untraced FSRs</div>
-                <div style={{ fontSize: 20, fontWeight: 700 }}>{audit.untracedFsrs.length}</div>
-              </div>
+          <aside className="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+            <h3 className="text-sm font-semibold mb-3">Quick View</h3>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3"><div className="text-xs text-slate-400">Hazards</div><div className="text-xl font-bold">{hara.length}</div></div>
+              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3"><div className="text-xs text-slate-400">Safety Goals</div><div className="text-xl font-bold">{safetyGoals.length}</div></div>
+              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3"><div className="text-xs text-slate-400">FSRs</div><div className="text-xl font-bold">{fsrs.length}</div></div>
+              <div className="bg-slate-950 border border-slate-800 rounded-lg p-3"><div className="text-xs text-slate-400">Untraced FSRs</div><div className="text-xl font-bold">{audit.untracedFsrs.length}</div></div>
             </div>
-          </div>
+          </aside>
         </div>
 
-        <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', marginTop: 16 }}>
-          <div className="panel">
-            <h3>HARA Report</h3>
-            <pre>{haraDoc}</pre>
-            <button onClick={() => download('HARA_Report', haraDoc)} style={{ marginTop: 8 }}>Download</button>
-          </div>
-          <div className="panel">
-            <h3>Audit Readiness Report</h3>
-            <pre>{auditDoc}</pre>
-            <button onClick={() => download('Audit_Readiness_Report', auditDoc)} style={{ marginTop: 8 }}>Download</button>
-          </div>
-          <div className="panel">
-            <h3>FSR List with Traceability</h3>
-            <pre>{traceDoc}</pre>
-            <button onClick={() => download('FSR_Traceability', traceDoc)} style={{ marginTop: 8 }}>Download</button>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+            <h3 className="text-sm font-semibold mb-3">HARA Report</h3>
+            <pre className="whitespace-pre-wrap text-sm text-slate-300">{haraDoc}</pre>
+            <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('HARA_Report', haraDoc)}>Download</button>
+          </section>
+          <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+            <h3 className="text-sm font-semibold mb-3">Audit Readiness Report</h3>
+            <pre className="whitespace-pre-wrap text-sm text-slate-300">{auditDoc}</pre>
+            <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('Audit_Readiness_Report', auditDoc)}>Download</button>
+          </section>
+          <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4 lg:col-span-2">
+            <h3 className="text-sm font-semibold mb-3">FSR List with Traceability</h3>
+            <pre className="whitespace-pre-wrap text-sm text-slate-300">{traceDoc}</pre>
+            <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('FSR_Traceability', traceDoc)}>Download</button>
+          </section>
         </div>
-      </div>
+      </main>
     </div>
   )
 }
