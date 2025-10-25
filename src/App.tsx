@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import { StoreProvider, useStore } from './store'
 import './App.css'
 
 type Hazard = {
@@ -33,7 +35,7 @@ function deriveAsil(h: Hazard): Hazard['asil'] {
   return table[key] || 'C'
 }
 
-function App() {
+function Shell() {
   const [itemDefinition, setItemDefinition] = useState('Level 3 Highway Automated Driving Function (H-ADF) for lane keeping and speed control on limited-access highways.')
   const [fsrInput, setFsrInput] = useState(`FSR-01: System shall prevent unintended lane departures.\nFSR-02: System shall maintain safe following distance.\nFSR-03: System shall execute controlled deceleration upon critical sensor fault.\nFSR-04: System shall detect torque sensor anomalies.\nFSR-05: System shall validate camera input integrity.\nFSR-06: System shall issue HMI takeover requests within 1s of critical failures.\nFSR-07: System shall transition to MRM within 5s on actuator loss.\nFSR-08: System shall monitor CAN bus health.\nFSR-09: System shall log safety-relevant events.\nFSR-10: System shall plausibilize localization (GNSS/IMU/fusion).\nFSR-11: System shall degrade to minimal risk speed on degraded perception.\nFSR-12: System shall verify lane model confidence.`)
 
@@ -133,7 +135,12 @@ function App() {
       <header className="sticky top-0 z-50 backdrop-blur border-b border-slate-800 bg-slate-900/70">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="text-lg font-bold">IAV Demo Portal <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-cyan-400 text-slate-900">Agentic Compliance PoC</span></div>
-          <div className="text-xs text-slate-400">ISO 26262 Concept → System Traceability</div>
+          <nav className="flex items-center gap-4 text-sm text-slate-300">
+            <Link to="/" className="hover:text-cyan-300">Inputs</Link>
+            <Link to="/hara" className="hover:text-cyan-300">HARA</Link>
+            <Link to="/trace" className="hover:text-cyan-300">Traceability</Link>
+            <Link to="/audit" className="hover:text-cyan-300">Audit</Link>
+          </nav>
         </div>
       </header>
 
@@ -158,26 +165,43 @@ function App() {
           </aside>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
-            <h3 className="text-sm font-semibold mb-3">HARA Report</h3>
-            <pre className="whitespace-pre-wrap text-sm text-slate-300">{haraDoc}</pre>
-            <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('HARA_Report', haraDoc)}>Download</button>
-          </section>
-          <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
-            <h3 className="text-sm font-semibold mb-3">Audit Readiness Report</h3>
-            <pre className="whitespace-pre-wrap text-sm text-slate-300">{auditDoc}</pre>
-            <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('Audit_Readiness_Report', auditDoc)}>Download</button>
-          </section>
-          <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4 lg:col-span-2">
-            <h3 className="text-sm font-semibold mb-3">FSR List with Traceability</h3>
-            <pre className="whitespace-pre-wrap text-sm text-slate-300">{traceDoc}</pre>
-            <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('FSR_Traceability', traceDoc)}>Download</button>
-          </section>
-        </div>
+        <Routes>
+          <Route path="/" element={
+            <>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                  <h3 className="text-sm font-semibold mb-3">HARA Report</h3>
+                  <pre className="whitespace-pre-wrap text-sm text-slate-300">{haraDoc}</pre>
+                  <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('HARA_Report', haraDoc)}>Download</button>
+                </section>
+                <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+                  <h3 className="text-sm font-semibold mb-3">Audit Readiness Report</h3>
+                  <pre className="whitespace-pre-wrap text-sm text-slate-300">{auditDoc}</pre>
+                  <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('Audit_Readiness_Report', auditDoc)}>Download</button>
+                </section>
+                <section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4 lg:col-span-2">
+                  <h3 className="text-sm font-semibold mb-3">FSR List with Traceability</h3>
+                  <pre className="whitespace-pre-wrap text-sm text-slate-300">{traceDoc}</pre>
+                  <button className="mt-3 text-sm px-3 py-2 rounded-lg bg-cyan-400 text-slate-900" onClick={() => download('FSR_Traceability', traceDoc)}>Download</button>
+                </section>
+              </div>
+            </>
+          } />
+          <Route path="/hara" element={<section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4"><h3 className="text-sm font-semibold mb-3">HARA Report</h3><pre className="whitespace-pre-wrap text-sm text-slate-300">{haraDoc}</pre></section>} />
+          <Route path="/trace" element={<section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4"><h3 className="text-sm font-semibold mb-3">FSR List with Traceability</h3><pre className="whitespace-pre-wrap text-sm text-slate-300">{traceDoc}</pre></section>} />
+          <Route path="/audit" element={<section className="bg-slate-900/50 border border-slate-800 rounded-xl p-4"><h3 className="text-sm font-semibold mb-3">Audit Readiness Report</h3><pre className="whitespace-pre-wrap text-sm text-slate-300">{auditDoc}</pre></section>} />
+        </Routes>
       </main>
     </div>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <StoreProvider>
+      <BrowserRouter>
+        <Shell />
+      </BrowserRouter>
+    </StoreProvider>
+  )
+}
